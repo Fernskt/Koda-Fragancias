@@ -57,14 +57,14 @@ export function AboutSection() {
             <div className={styles.valueIcon}>
               <v.icon />
             </div>
-            <p className={styles.valueName}>{v.name}</p>
+            <h3 className={styles.valueName}>{v.name}</h3>
             <p className={styles.valueText}>{v.text}</p>
           </div>
         ))}
       </motion.div>
 
       <motion.div className={styles.brandsSection} variants={fadeUp} transition={{ duration: 0.35, delay: 0.2 }}>
-        <p className={styles.brandsTitle}>Marcas disponibles</p>
+        <h2 className={styles.brandsTitle}>Marcas disponibles</h2>
         <div className={styles.brands}>
           {brands.map((b) => {
             const logo = getBrandLogo(b);
