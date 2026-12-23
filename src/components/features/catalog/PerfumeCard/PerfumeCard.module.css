@@ -42,6 +42,40 @@
   border-color: rgba(216, 180, 254, 0.3);
 }
 
+/* "Resultados" (el catálogo completo, 100+ fichas) no es una vidriera de
+   destacados: achatamos el relieve -sin sombra, borde más discreto, radio
+   más chico- para que lea como fichero denso de consulta. Los carruseles
+   de arriba (Destacados/Novedades) se quedan con el relieve de vidriera. */
+.dense {
+  border-color: var(--border);
+  background: var(--card2);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.dense.outOfStock {
+  background: var(--card);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dense:not(.outOfStock):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.dense:not(.outOfStock):hover {
+  border-color: rgba(216, 180, 254, 0.4);
+}
+
+.dense .media {
+  height: 210px;
+}
+
+.dense .body {
+  padding: 14px;
+  gap: 8px;
+}
+
 .media {
   position: relative;
   height: 245px;

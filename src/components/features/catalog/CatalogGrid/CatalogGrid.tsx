@@ -177,7 +177,7 @@ export function CatalogGrid({ perfumes, isLoading, isError, onRetry }: Props) {
         <div className={styles.grid} role="list">
           {shown.map((p, i) => (
             <div key={p.id} role="listitem">
-              <PerfumeCard perfume={p} index={i} />
+              <PerfumeCard perfume={p} index={i} dense />
             </div>
           ))}
         </div>
