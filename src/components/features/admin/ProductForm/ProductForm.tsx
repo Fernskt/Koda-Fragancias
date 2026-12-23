@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { ConfirmDialog } from '../../../ui/ConfirmDialog';
 import type { Perfume, PerfumeGender, PerfumeStatus, PerfumeType } from '../../../../types/perfume';
 import styles from './ProductForm.module.css';
 
@@ -93,6 +94,7 @@ export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
   const [form, setForm] = useState<FormData>(initial);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const initialRef = useRef<FormData>(initial);
 
   useEffect(() => {
@@ -108,7 +110,8 @@ export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
   const isDirty = () => JSON.stringify(form) !== JSON.stringify(initialRef.current);
 
   const requestClose = () => {
-    if (isDirty() && !window.confirm('¿Descartar los cambios? Se perderán los datos cargados en el formulario.')) {
+    if (isDirty()) {
+      setConfirmDiscard(true);
       return;
     }
     onClose();
@@ -276,6 +279,20 @@ export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
           </button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmDiscard}
+        title="¿Descartar los cambios?"
+        message="Los datos que cargaste en el formulario se van a perder."
+        confirmLabel="Descartar"
+        cancelLabel="Seguir editando"
+        danger
+        onConfirm={() => {
+          setConfirmDiscard(false);
+          onClose();
+        }}
+        onCancel={() => setConfirmDiscard(false)}
+      />
     </div>
   );
 }

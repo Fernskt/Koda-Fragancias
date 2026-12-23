@@ -10,6 +10,7 @@ import {
   useDeletePerfumeAdmin,
 } from '../../../hooks/usePerfumesAdmin';
 import { ProductForm } from '../../../components/features/admin/ProductForm';
+import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
 import { normalize } from '../../../utils/normalize';
 import type { Perfume } from '../../../types/perfume';
 import styles from './Dashboard.module.css';
@@ -47,6 +48,7 @@ export function Dashboard() {
   const [page, setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Perfume | undefined>(undefined);
+  const [deleteTarget, setDeleteTarget] = useState<Perfume | null>(null);
 
   const brandOptions = useMemo(
     () => ['Todas', ...unique(perfumes.map((p) => p.brand))],
@@ -128,8 +130,12 @@ export function Dashboard() {
   };
 
   const handleDelete = (p: Perfume) => {
-    if (!window.confirm(`¿Eliminar "${p.name}"? Esta acción no se puede deshacer.`)) return;
-    deleteMutation.mutate(p.id);
+    setDeleteTarget(p);
+  };
+
+  const confirmDelete = () => {
+    if (deleteTarget) deleteMutation.mutate(deleteTarget.id);
+    setDeleteTarget(null);
   };
 
   const handleToggleActive = (p: Perfume) => {
@@ -355,6 +361,17 @@ export function Dashboard() {
           onClose={() => setFormOpen(false)}
         />
       )}
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        title={`¿Eliminar "${deleteTarget?.name}"?`}
+        message="Esta acción no se puede deshacer."
+        confirmLabel="Eliminar"
+        cancelLabel="Cancelar"
+        danger
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }
