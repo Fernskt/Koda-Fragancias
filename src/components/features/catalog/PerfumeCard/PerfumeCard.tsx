@@ -91,7 +91,7 @@ export function PerfumeCard({ perfume, index }: Props) {
           </p>
         </div>
 
-        <p className={styles.price}>{formatPrice(perfume.price)}</p>
+        {!isOut && <p className={styles.price}>{formatPrice(perfume.price)}</p>}
 
         <div className={styles.chips}>
           {families.map((f) => (

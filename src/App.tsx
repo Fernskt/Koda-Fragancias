@@ -8,6 +8,7 @@ import { CartDrawer } from './components/features/cart/CartDrawer';
 import { AdminRoute } from './components/features/admin/AdminRoute';
 import { Home } from './pages/Home';
 import { useStoreConfig } from './hooks/useStoreConfig';
+import { useScrollRestoration } from './hooks/useScrollRestoration';
 
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
 const Product = lazy(() =>
@@ -87,6 +88,7 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   const location = useLocation();
+  useScrollRestoration();
 
   return (
     <AnimatePresence mode="wait">

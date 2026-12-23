@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, RefreshCw } from 'lucide-react';
 import { PerfumeCard } from '../PerfumeCard';
 import { useFilterStore, useHasActiveFilters, useActiveFilterSummary } from '../../../../store/filterStore';
@@ -12,6 +13,12 @@ const WA_EMPTY_MSG = encodeURIComponent(
 );
 
 const PAGE_SIZE = 8;
+
+// Cuántos perfumes estaban revelados (carga progresiva) para cada entrada del
+// historial. Al volver atrás (POP) restauramos esa cantidad en vez de
+// arrancar de nuevo en PAGE_SIZE, para que la página recupere su alto real y
+// la restauración de scroll (useScrollRestoration) pueda ubicarse bien.
+const revealedByKey = new Map<string, number>();
 
 function CardSkeleton({ delay }: { delay: number }) {
   return (
@@ -45,7 +52,12 @@ interface Props {
 }
 
 export function CatalogGrid({ perfumes, isLoading, isError, onRetry }: Props) {
-  const [visible, setVisible] = useState(PAGE_SIZE);
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const [visible, setVisible] = useState(() =>
+    navigationType === 'POP' ? revealedByKey.get(location.key) ?? PAGE_SIZE : PAGE_SIZE
+  );
+  const isFirstPerfumesRef = useRef(true);
   const reset = useFilterStore((s) => s.reset);
   const hasActiveFilters = useHasActiveFilters();
   const filterSummary = useActiveFilterSummary();
@@ -55,6 +67,17 @@ export function CatalogGrid({ perfumes, isLoading, isError, onRetry }: Props) {
   const waHref = `https://wa.me/${waNumber}?text=${WA_EMPTY_MSG}`;
 
   useEffect(() => {
+    revealedByKey.set(location.key, visible);
+  }, [visible, location.key]);
+
+  useEffect(() => {
+    // Evita pisar el valor restaurado en el primer render de este montaje;
+    // solo resetea cuando el set de perfumes cambia de verdad (p. ej. al
+    // aplicar un filtro) mientras el componente ya está montado.
+    if (isFirstPerfumesRef.current) {
+      isFirstPerfumesRef.current = false;
+      return;
+    }
     setVisible(PAGE_SIZE);
   }, [perfumes]);
 
