@@ -22,6 +22,12 @@
      no llega a 4.5:1; este par (su propio teal oscuro de marca) sí. */
   --whatsapp: #0b7a60;
   --whatsapp-deep: #075e54;
+  /* Segundo acento: amatista + oro es una combinación real de la joyería
+     de los frascos árabes (vidrio violeta con tapa/filigrana dorada), no
+     un color nuevo sin relación con el producto. Se usa con medida: precio,
+     detalles destacados, nunca reemplaza al violeta como color principal. */
+  --gold: #d4a356;
+  --gold-deep: #9c7230;
   --glass-bg: rgba(10, 6, 16, 0.58);
   --glass-border: rgba(216, 180, 254, 0.22);
   --radius-sm: 12px;
@@ -41,6 +47,10 @@
   --fs-lg: 17px;
   --fs-xl: 20px;
   --fs-2xl: 28px;
+
+  /* Serif cálido para títulos/precio; el cuerpo sigue en Inter (sans) para
+     legibilidad en texto chico. Dos familias, roles bien distintos. */
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
 }
 
 *,

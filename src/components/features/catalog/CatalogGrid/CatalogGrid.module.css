@@ -23,7 +23,7 @@
 
 .heading {
   font-size: var(--fs-2xl);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   font-weight: 700;
   color: var(--text);
 }
@@ -190,7 +190,8 @@
 .skeletonCard {
   border: 1px solid var(--glass-border);
   background: linear-gradient(180deg, rgba(21, 16, 30, 0.94), rgba(10, 8, 14, 0.94));
-  border-radius: var(--radius-lg);
+  /* Mismo radio que PerfumeCard, para que no salte al reemplazar el skeleton. */
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
