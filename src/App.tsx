@@ -51,7 +51,7 @@ function FloatingWhatsApp() {
         justifyContent: 'center',
         padding: '13px',
         borderRadius: 999,
-        background: 'linear-gradient(135deg, #25D366, #128C7E)',
+        background: 'linear-gradient(135deg, var(--whatsapp), var(--whatsapp-deep))',
         color: 'white',
         fontWeight: 800,
         fontSize: 14,

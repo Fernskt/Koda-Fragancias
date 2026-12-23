@@ -7,7 +7,7 @@
   font-weight: 600;
   border: 1px solid rgba(216, 180, 254, 0.18);
   background: rgba(139, 92, 246, 0.12);
-  color: #eadcff;
+  color: var(--lila);
   white-space: nowrap;
   font-family: inherit;
 }
@@ -43,7 +43,7 @@ button.chip:hover {
 }
 
 .active {
-  background: linear-gradient(135deg, var(--violet), var(--violet2));
+  background: linear-gradient(135deg, var(--violet-deep), var(--violet2-deep));
   border-color: rgba(255, 255, 255, 0.2);
   color: white;
   box-shadow: 0 10px 28px rgba(139, 92, 246, 0.24);

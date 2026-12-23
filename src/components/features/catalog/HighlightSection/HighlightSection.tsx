@@ -53,7 +53,7 @@ export function HighlightSection({ title, icon: Icon, perfumes }: Props) {
         <span className={styles.iconWrap} aria-hidden="true">
           <Icon size={18} />
         </span>
-        <h1 className={styles.heading}>{title}</h1>
+        <h2 className={styles.heading}>{title}</h2>
       </div>
 
       <div className={styles.carousel}>

@@ -7,7 +7,21 @@
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  animation: cardIn 0.3s ease both;
+  /* Sin fill-mode: una vez que termina, suelta `transform`/`opacity` (si no,
+     quedan fijados al cuadro final de la animación y pisan el hover de abajo). */
+  animation: cardIn 0.3s ease;
+}
+
+/* Solo `transform`: al scrollear con la rueda el mouse queda quieto y el
+   contenido se mueve debajo, así que el navegador dispara :hover en cada
+   card que cruza el cursor. `transform` lo resuelve la GPU sin repintar;
+   animar `box-shadow`/`border-color` ahí (como antes) fuerza un repaint por
+   cada card y eso es lo que se sentía como scroll lento. */
+@media (prefers-reduced-motion: no-preference) {
+  .card:not(.outOfStock):hover {
+    transform: translateY(-3px);
+    transition: transform var(--transition-fast);
+  }
 }
 
 @keyframes cardIn {
@@ -79,7 +93,7 @@
   place-items: center;
   text-align: center;
   padding: 18px;
-  color: #e9d5ff;
+  color: var(--lila);
   background: rgba(0, 0, 0, 0.24);
   position: relative;
   z-index: 1;
@@ -91,8 +105,8 @@
 }
 
 .placeholder span {
-  font-size: 12px;
-  color: #a99db9;
+  font-size: var(--fs-xs);
+  color: var(--muted);
   display: block;
   margin-top: 6px;
 }
@@ -112,7 +126,7 @@
   text-transform: uppercase;
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: var(--text);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
 }
 
@@ -145,23 +159,23 @@
 .name {
   font-size: 18px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
 .brand {
-  font-size: 12px;
-  color: #b6a8c8;
+  font-size: var(--fs-xs);
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   margin-top: 2px;
 }
 
 .price {
-  font-size: 20px;
+  font-size: var(--fs-xl);
   font-weight: 900;
-  color: #f3e8ff;
+  color: var(--text);
 }
 
 .outOfStock .price {
@@ -214,7 +228,7 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, var(--violet), var(--violet2));
+  background: linear-gradient(135deg, var(--violet-deep), var(--violet2-deep));
   border: none;
   border-radius: var(--radius-md);
   padding: 11px 14px;
@@ -250,9 +264,12 @@
   box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
 }
 
+/* Acá sí hay texto ("Consultar disponibilidad") sobre el fondo verde, por
+   eso usa el teal oscuro de marca en vez del verde brillante: con blanco
+   encima pasa WCAG AA (~7.7:1 vs ~4:1 del verde brillante). */
 .outOfStock .waBtn {
-  background: #1a9147;
-  opacity: 0.8;
+  background: var(--whatsapp-deep);
+  opacity: 0.92;
 }
 
 .waBtnWide {

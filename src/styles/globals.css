@@ -7,11 +7,21 @@
   --muted: #b9afc7;
   --violet: #8b5cf6;
   --violet2: #a855f7;
+  /* Para texto blanco sobre fondo lleno (botones, chips activos): el par
+     --violet/--violet2 de arriba ronda 4:1 de contraste con blanco, por
+     debajo de WCAG AA (4.5:1). Este par, más profundo, pasa holgado
+     (~5.5:1–5.7:1) manteniendo el mismo tono de marca. */
+  --violet-deep: #7c3aed;
+  --violet2-deep: #9333ea;
   --lila: #d8b4fe;
   --border: rgba(216, 180, 254, 0.24);
   --ok: #65d69c;
   --warn: #ffd166;
   --error: #f87171;
+  /* Verdes oficiales de WhatsApp. El brillante (#25D366) con texto blanco
+     no llega a 4.5:1; este par (su propio teal oscuro de marca) sí. */
+  --whatsapp: #0b7a60;
+  --whatsapp-deep: #075e54;
   --glass-bg: rgba(10, 6, 16, 0.58);
   --glass-border: rgba(216, 180, 254, 0.22);
   --radius-sm: 12px;
@@ -21,6 +31,16 @@
   --shadow-card: 0 20px 58px rgba(0, 0, 0, 0.38);
   --transition-fast: 0.16s ease;
   --transition-base: 0.22s ease;
+
+  /* Escala tipográfica. Los tamaños de display (ej. el título del Hero)
+     usan su propio clamp() fluido y no entran acá. */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
 }
 
 *,

@@ -13,7 +13,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  /* Degradé en vez de un velo parejo: garantiza contraste AA para el
+     título/lead (que viven a la izquierda) sin oscurecer la imagen entera. */
+  background: linear-gradient(100deg, rgba(4, 2, 8, 0.82) 0%, rgba(4, 2, 8, 0.58) 42%, rgba(4, 2, 8, 0.3) 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -40,6 +42,15 @@
 
 .intro {
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+@media screen and (min-width: 768px) {
+  .intro {
+    display: block;
+  }
 }
 
 .titleRow {
@@ -64,14 +75,14 @@
   font-size: clamp(36px, 6.2vw, 72px);
   line-height: 0.96;
   letter-spacing: -0.055em;
-  color: #fff;
+  color: var(--text);
   font-weight: 800;
 }
 
 .lead {
   max-width: 760px;
-  color: #ebe4f5;
-  font-size: 17px;
+  color: var(--muted);
+  font-size: var(--fs-lg);
   line-height: 1.62;
   font-weight: 400;
 }
@@ -104,20 +115,8 @@
   display: block;
   font-size: 28px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   line-height: 1.05;
-}
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: 70px;
-}
-
-@media screen and (min-width: 768px) {
-
-.intro {
-  display: block;
-}
 }
 
 @media screen and (max-width: 768px) {
@@ -138,7 +137,7 @@
 .statLabel {
   display: block;
   font-size: 11px;
-  color: #cbbfd8;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   margin-top: 6px;

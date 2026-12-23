@@ -19,15 +19,15 @@
 .title {
   font-size: 14px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   letter-spacing: 0.02em;
   margin-bottom: 8px;
   text-transform: uppercase;
 }
 
 .text {
-  font-size: 13px;
-  color: #f5f0fc;
+  font-size: var(--fs-sm);
+  color: var(--muted);
   line-height: 1.55;
   min-height: 3.6em;
 }
