@@ -84,7 +84,8 @@
 }
 
 .btnConfirm {
-  background: var(--violet);
+  /* var(--violet) solo no llega a 4.5:1 con texto blanco. */
+  background: linear-gradient(135deg, var(--violet-deep), var(--violet2-deep));
   border: none;
   color: #fff;
 }
@@ -94,5 +95,6 @@
 }
 
 .btnDanger {
-  background: var(--error);
+  /* var(--error) solo tampoco llega a 4.5:1 con texto blanco. */
+  background: var(--error-deep);
 }

@@ -200,7 +200,8 @@
 }
 
 .btnSave {
-  background: var(--violet);
+  /* var(--violet) solo no llega a 4.5:1 con texto blanco. */
+  background: linear-gradient(135deg, var(--violet-deep), var(--violet2-deep));
   border: none;
   border-radius: var(--radius-sm);
   color: #fff;

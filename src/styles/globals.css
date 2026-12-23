@@ -18,6 +18,9 @@
   --ok: #65d69c;
   --warn: #ffd166;
   --error: #f87171;
+  /* Para texto blanco sobre fondo lleno (botón de confirmar borrado): el
+     --error de arriba ronda 2.8:1 con blanco. Este tono pasa ~4.8:1. */
+  --error-deep: #dc2626;
   /* Verdes oficiales de WhatsApp. El brillante (#25D366) con texto blanco
      no llega a 4.5:1; este par (su propio teal oscuro de marca) sí. */
   --whatsapp: #0b7a60;
