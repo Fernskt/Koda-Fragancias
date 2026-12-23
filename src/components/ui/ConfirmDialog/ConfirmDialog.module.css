@@ -1,0 +1,100 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--violet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.iconDanger {
+  background: rgba(248, 113, 113, 0.14);
+  color: var(--error);
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.message {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.btnCancel,
+.btnConfirm {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btnCancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btnCancel:hover {
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+.btnConfirm {
+  /* var(--violet) solo no llega a 4.5:1 con texto blanco. */
+  background: linear-gradient(135deg, var(--violet-deep), var(--violet2-deep));
+  border: none;
+  color: #fff;
+}
+
+.btnConfirm:hover {
+  opacity: 0.88;
+}
+
+.btnDanger {
+  /* var(--error) solo tampoco llega a 4.5:1 con texto blanco. */
+  background: var(--error-deep);
+}

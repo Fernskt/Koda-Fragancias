@@ -29,9 +29,9 @@
 
 .heading {
   margin: 0;
-  font-size: 34px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
@@ -86,7 +86,7 @@
     border-radius: var(--radius-full);
     border: 1px solid rgba(139, 92, 246, 0.55);
     background: rgba(21, 16, 30, 0.9);
-    color: #e9d5ff;
+    color: var(--lila);
     cursor: pointer;
     z-index: 2;
     transition: background var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);

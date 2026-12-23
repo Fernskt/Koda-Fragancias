@@ -163,6 +163,7 @@ export function Navbar() {
 
   useEffect(() => {
     store.setSearch(debouncedSearch);
+    if (debouncedSearch && location.pathname !== '/') navigate('/');
   }, [debouncedSearch]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

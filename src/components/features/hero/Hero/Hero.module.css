@@ -13,7 +13,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  /* Degradé en vez de un velo parejo: garantiza contraste AA para el
+     título/lead (que viven a la izquierda) sin oscurecer la imagen entera. */
+  background: linear-gradient(100deg, rgba(4, 2, 8, 0.82) 0%, rgba(4, 2, 8, 0.58) 42%, rgba(4, 2, 8, 0.3) 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -40,6 +42,15 @@
 
 .intro {
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+@media screen and (min-width: 768px) {
+  .intro {
+    display: block;
+  }
 }
 
 .titleRow {
@@ -56,22 +67,26 @@
   height: 168px;
   object-fit: contain;
   flex: 0 0 auto;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 18px rgba(168, 85, 247, 0.22));
+  /* Amatista + oro: el mismo par de la paleta de marca, acá como un halo
+     de luz detrás del sello, no solo un color plano. */
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 0 16px rgba(168, 85, 247, 0.28))
+    drop-shadow(0 0 30px rgba(212, 163, 86, 0.16));
 }
 
 .title {
   margin: 0;
   font-size: clamp(36px, 6.2vw, 72px);
   line-height: 0.96;
-  letter-spacing: -0.055em;
-  color: #fff;
-  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-weight: 700;
 }
 
 .lead {
   max-width: 760px;
-  color: #ebe4f5;
-  font-size: 17px;
+  color: var(--muted);
+  font-size: var(--fs-lg);
   line-height: 1.62;
   font-weight: 400;
 }
@@ -90,42 +105,27 @@
 }
 
 .stat {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 22px;
+  /* Placa grabada, no vidrio esmerilado: borde fino dorado sobre panel
+     sólido, en línea con el resto de la vidriera del sitio (sin blur ni
+     sombra genérica de "stat card"). */
+  border: 1px solid rgba(212, 163, 86, 0.3);
+  background: rgba(10, 6, 16, 0.92);
+  border-radius: 10px;
   padding: 16px 14px;
   text-align: center;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 }
 
 .statValue {
   display: block;
   font-size: 28px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   line-height: 1.05;
-}
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: 70px;
-}
-
-@media screen and (min-width: 768px) {
-
-.intro {
-  display: block;
-}
 }
 
 @media screen and (max-width: 768px) {
   .stat {
     padding: 14px 12px;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(10, 6, 16, 0.92);
   }
   .statValue {
     font-size: 20px;
@@ -138,7 +138,7 @@
 .statLabel {
   display: block;
   font-size: 11px;
-  color: #cbbfd8;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   margin-top: 6px;

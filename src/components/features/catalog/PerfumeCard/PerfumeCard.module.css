@@ -1,13 +1,29 @@
 .card {
   border: 1px solid var(--glass-border);
   background: linear-gradient(180deg, rgba(21, 16, 30, 0.94), rgba(10, 8, 14, 0.94));
-  border-radius: var(--radius-lg);
+  /* Radio propio, más cerrado que --radius-lg (26px): esquinas de vitrina,
+     no de tarjeta de app. */
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  animation: cardIn 0.3s ease both;
+  /* Sin fill-mode: una vez que termina, suelta `transform`/`opacity` (si no,
+     quedan fijados al cuadro final de la animación y pisan el hover de abajo). */
+  animation: cardIn 0.3s ease;
+}
+
+/* Solo `transform`: al scrollear con la rueda el mouse queda quieto y el
+   contenido se mueve debajo, así que el navegador dispara :hover en cada
+   card que cruza el cursor. `transform` lo resuelve la GPU sin repintar;
+   animar `box-shadow`/`border-color` ahí (como antes) fuerza un repaint por
+   cada card y eso es lo que se sentía como scroll lento. */
+@media (prefers-reduced-motion: no-preference) {
+  .card:not(.outOfStock):hover {
+    transform: translateY(-3px);
+    transition: transform var(--transition-fast);
+  }
 }
 
 @keyframes cardIn {
@@ -24,6 +40,40 @@
 .card.outOfStock:hover {
   opacity: 0.9;
   border-color: rgba(216, 180, 254, 0.3);
+}
+
+/* "Resultados" (el catálogo completo, 100+ fichas) no es una vidriera de
+   destacados: achatamos el relieve -sin sombra, borde más discreto, radio
+   más chico- para que lea como fichero denso de consulta. Los carruseles
+   de arriba (Destacados/Novedades) se quedan con el relieve de vidriera. */
+.dense {
+  border-color: var(--border);
+  background: var(--card2);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.dense.outOfStock {
+  background: var(--card);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dense:not(.outOfStock):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.dense:not(.outOfStock):hover {
+  border-color: rgba(216, 180, 254, 0.4);
+}
+
+.dense .media {
+  height: 210px;
+}
+
+.dense .body {
+  padding: 14px;
+  gap: 8px;
 }
 
 .media {
@@ -51,7 +101,7 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  border-radius: 18px;
+  border-radius: 8px;
   padding: 0;
 }
 
@@ -60,7 +110,7 @@
   max-height: 210px;
   object-fit: contain;
   filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.45));
-  border-radius: 14px;
+  border-radius: 8px;
   pointer-events: none;
   position: relative;
   z-index: 1;
@@ -74,12 +124,12 @@
   width: 100%;
   height: 200px;
   border: 1px dashed rgba(216, 180, 254, 0.33);
-  border-radius: 20px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   text-align: center;
   padding: 18px;
-  color: #e9d5ff;
+  color: var(--lila);
   background: rgba(0, 0, 0, 0.24);
   position: relative;
   z-index: 1;
@@ -91,8 +141,8 @@
 }
 
 .placeholder span {
-  font-size: 12px;
-  color: #a99db9;
+  font-size: var(--fs-xs);
+  color: var(--muted);
   display: block;
   margin-top: 6px;
 }
@@ -112,7 +162,7 @@
   text-transform: uppercase;
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: var(--text);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
 }
 
@@ -144,24 +194,25 @@
 
 .name {
   font-size: 18px;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
 }
 
 .brand {
-  font-size: 12px;
-  color: #b6a8c8;
+  font-size: var(--fs-xs);
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   margin-top: 2px;
 }
 
 .price {
-  font-size: 20px;
-  font-weight: 900;
-  color: #f3e8ff;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--gold);
 }
 
 .outOfStock .price {
@@ -214,7 +265,7 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, var(--violet), var(--violet2));
+  background: linear-gradient(135deg, var(--violet-deep), var(--violet2-deep));
   border: none;
   border-radius: var(--radius-md);
   padding: 11px 14px;
@@ -250,9 +301,12 @@
   box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
 }
 
+/* Acá sí hay texto ("Consultar disponibilidad") sobre el fondo verde, por
+   eso usa el teal oscuro de marca en vez del verde brillante: con blanco
+   encima pasa WCAG AA (~7.7:1 vs ~4:1 del verde brillante). */
 .outOfStock .waBtn {
-  background: #1a9147;
-  opacity: 0.8;
+  background: var(--whatsapp-deep);
+  opacity: 0.92;
 }
 
 .waBtnWide {

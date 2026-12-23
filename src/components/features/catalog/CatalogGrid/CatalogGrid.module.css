@@ -12,18 +12,9 @@
   margin-bottom: 18px;
 }
 
-.overline {
-  margin: 0 0 4px;
-  color: var(--lila);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .heading {
-  font-size: 24px;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.01em;
   font-weight: 700;
   color: var(--text);
 }
@@ -44,7 +35,7 @@
   cursor: pointer;
   border: 1px solid rgba(139, 92, 246, 0.55);
   background: rgba(139, 92, 246, 0.12);
-  color: #e9d5ff;
+  color: var(--lila);
   border-radius: var(--radius-full);
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
@@ -58,7 +49,7 @@
   cursor: pointer;
   border: 1px solid rgba(139, 92, 246, 0.55);
   background: rgba(139, 92, 246, 0.12);
-  color: #e9d5ff;
+  color: var(--lila);
   border-radius: var(--radius-full);
   padding: 10px 18px;
   font-family: inherit;
@@ -88,7 +79,7 @@
   border-radius: 24px;
   padding: 52px 24px;
   background: rgba(10, 8, 14, 0.8);
-  color: #ded4e8;
+  color: var(--text);
   gap: 8px;
 }
 
@@ -115,7 +106,7 @@
   cursor: pointer;
   border: 1px solid rgba(139, 92, 246, 0.55);
   background: rgba(139, 92, 246, 0.15);
-  color: #e9d5ff;
+  color: var(--lila);
   border-radius: var(--radius-full);
   padding: 11px 22px;
   font-family: inherit;
@@ -135,7 +126,7 @@
   gap: 8px;
   border-radius: var(--radius-full);
   padding: 11px 22px;
-  background: linear-gradient(135deg, #25D366, #128C7E);
+  background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-deep));
   color: #fff;
   font-size: 14px;
   font-weight: 700;
@@ -190,7 +181,8 @@
 .skeletonCard {
   border: 1px solid var(--glass-border);
   background: linear-gradient(180deg, rgba(21, 16, 30, 0.94), rgba(10, 8, 14, 0.94));
-  border-radius: var(--radius-lg);
+  /* Mismo radio que PerfumeCard, para que no salte al reemplazar el skeleton. */
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;

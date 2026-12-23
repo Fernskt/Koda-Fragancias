@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -44,10 +44,6 @@ export function Product() {
   const { setBrand, setStatus, setGender, setFamily, setUse } = useFilterStore();
   const [added, setAdded] = useState(false);
   const [shared, setShared] = useState(false);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [id]);
 
   const perfume = data.find((p) => p.id === Number(id));
 
@@ -209,7 +205,7 @@ export function Product() {
             </div>
 
             <div className={styles.priceRow}>
-              <span className={styles.price}>{formatPrice(perfume.price)}</span>
+              {!isOut && <span className={styles.price}>{formatPrice(perfume.price)}</span>}
               <Badge
                 variant={statusVariant(perfume.status)}
                 onClick={() => goToFilter(() => setStatus(perfume.status))}

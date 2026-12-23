@@ -43,7 +43,7 @@
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--text);
 }
 
 .brandName span {

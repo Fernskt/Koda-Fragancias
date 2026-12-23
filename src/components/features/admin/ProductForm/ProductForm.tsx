@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { ConfirmDialog } from '../../../ui/ConfirmDialog';
 import type { Perfume, PerfumeGender, PerfumeStatus, PerfumeType } from '../../../../types/perfume';
 import styles from './ProductForm.module.css';
 
@@ -89,17 +90,32 @@ interface ProductFormProps {
 }
 
 export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
-  const [form, setForm] = useState<FormData>(perfume ? toForm(perfume) : EMPTY);
+  const initial = perfume ? toForm(perfume) : EMPTY;
+  const [form, setForm] = useState<FormData>(initial);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const initialRef = useRef<FormData>(initial);
 
   useEffect(() => {
-    setForm(perfume ? toForm(perfume) : EMPTY);
+    const f = perfume ? toForm(perfume) : EMPTY;
+    setForm(f);
+    initialRef.current = f;
     setError('');
   }, [perfume]);
 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
+
+  const isDirty = () => JSON.stringify(form) !== JSON.stringify(initialRef.current);
+
+  const requestClose = () => {
+    if (isDirty()) {
+      setConfirmDiscard(true);
+      return;
+    }
+    onClose();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,11 +136,11 @@ export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
   };
 
   return (
-    <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={styles.overlay}>
       <div className={styles.modal} role="dialog" aria-modal="true" aria-label={perfume ? 'Editar perfume' : 'Nuevo perfume'}>
         <div className={styles.header}>
           <span className={styles.title}>{perfume ? 'Editar perfume' : 'Nuevo perfume'}</span>
-          <button className={styles.close} onClick={onClose} aria-label="Cerrar">
+          <button className={styles.close} onClick={requestClose} aria-label="Cerrar">
             <X size={18} />
           </button>
         </div>
@@ -257,12 +273,26 @@ export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
         </form>
 
         <div className={styles.footer}>
-          <button className={styles.btnCancel} type="button" onClick={onClose}>Cancelar</button>
+          <button className={styles.btnCancel} type="button" onClick={requestClose}>Cancelar</button>
           <button className={styles.btnSave} type="submit" form="product-form" disabled={loading}>
             {loading ? 'Guardando...' : 'Guardar'}
           </button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmDiscard}
+        title="¿Descartar los cambios?"
+        message="Los datos que cargaste en el formulario se van a perder."
+        confirmLabel="Descartar"
+        cancelLabel="Seguir editando"
+        danger
+        onConfirm={() => {
+          setConfirmDiscard(false);
+          onClose();
+        }}
+        onCancel={() => setConfirmDiscard(false)}
+      />
     </div>
   );
 }

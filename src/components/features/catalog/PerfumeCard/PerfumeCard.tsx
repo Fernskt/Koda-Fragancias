@@ -19,6 +19,9 @@ function WhatsAppIcon() {
 interface Props {
   perfume: Perfume;
   index: number;
+  /** Catálogo principal: trato más chato/denso (ficha de archivo), en vez
+   * del tratamiento "vidriera" con relieve de los carruseles de arriba. */
+  dense?: boolean;
 }
 
 function StatusPill({ status }: { status: Perfume['status'] }) {
@@ -31,7 +34,7 @@ function StatusPill({ status }: { status: Perfume['status'] }) {
   return <div className={[styles.statusPill, cls].join(' ')}>{status}</div>;
 }
 
-export function PerfumeCard({ perfume, index }: Props) {
+export function PerfumeCard({ perfume, index, dense }: Props) {
   const { addItem } = useCart();
   const navigate = useNavigate();
   const [added, setAdded] = useState(false);
@@ -46,7 +49,9 @@ export function PerfumeCard({ perfume, index }: Props) {
 
   return (
     <article
-      className={[styles.card, isOut ? styles.outOfStock : ''].filter(Boolean).join(' ')}
+      className={[styles.card, dense ? styles.dense : '', isOut ? styles.outOfStock : '']
+        .filter(Boolean)
+        .join(' ')}
       style={{ animationDelay: `${Math.min(index * 0.04, 0.5)}s` }}
     >
       <div className={styles.media}>
@@ -91,7 +96,7 @@ export function PerfumeCard({ perfume, index }: Props) {
           </p>
         </div>
 
-        <p className={styles.price}>{formatPrice(perfume.price)}</p>
+        {!isOut && <p className={styles.price}>{formatPrice(perfume.price)}</p>}
 
         <div className={styles.chips}>
           {families.map((f) => (

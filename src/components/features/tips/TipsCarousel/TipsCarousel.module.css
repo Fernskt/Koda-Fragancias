@@ -1,33 +1,24 @@
 .card {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 22px;
+  /* Misma placa grabada que .stat del Hero: panel sólido + borde fino
+     dorado, sin vidrio esmerilado ni sombra genérica. */
+  border: 1px solid rgba(212, 163, 86, 0.3);
+  background: rgba(10, 6, 16, 0.92);
+  border-radius: 10px;
   padding: 14px 16px 13px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.34);
-}
-
-@media (max-width: 768px) {
-  .card {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(10, 6, 16, 0.92);
-  }
 }
 
 .title {
   font-size: 14px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   letter-spacing: 0.02em;
   margin-bottom: 8px;
   text-transform: uppercase;
 }
 
 .text {
-  font-size: 13px;
-  color: #f5f0fc;
+  font-size: var(--fs-sm);
+  color: var(--muted);
   line-height: 1.55;
   min-height: 3.6em;
 }
