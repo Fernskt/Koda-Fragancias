@@ -69,7 +69,9 @@
 .imageFrame {
   position: sticky;
   top: 90px;
-  border-radius: var(--radius-lg);
+  /* Mismo radio de vitrina que las fichas del catálogo, no el genérico
+     --radius-lg de tarjeta de app. */
+  border-radius: 14px;
   border: 1px solid var(--glass-border);
   background: radial-gradient(circle at 50% 18%, rgba(216, 180, 254, 0.28), transparent 48%),
     linear-gradient(180deg, #1a1126, #09080d);
@@ -106,7 +108,7 @@
 
 .imagePlaceholder {
   text-align: center;
-  color: #e9d5ff;
+  color: var(--lila);
   padding: 40px;
 }
 
@@ -118,7 +120,7 @@
 
 .imagePlaceholder span {
   font-size: 13px;
-  color: #a99db9;
+  color: var(--muted);
 }
 
 /* ---------- Info ---------- */
@@ -155,9 +157,9 @@
 
 .name {
   font-size: clamp(30px, 4vw, 44px);
-  font-weight: 900;
-  color: #fff;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
   line-height: 1.08;
   margin-bottom: 14px;
 }
@@ -194,17 +196,18 @@
 }
 
 .price {
+  font-family: var(--font-display);
   font-size: 32px;
-  font-weight: 900;
-  color: #f3e8ff;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: -0.01em;
 }
 
 .bottleShot {
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   border: 1px solid var(--glass-border);
   background: radial-gradient(circle at 50% 20%, rgba(216, 180, 254, 0.16), transparent 55%),
     rgba(0, 0, 0, 0.24);
@@ -232,7 +235,9 @@
   align-items: center;
   gap: 9px;
   text-decoration: none;
-  background: linear-gradient(135deg, var(--violet), var(--violet2));
+  /* Mismo verde AA que el resto de los CTA de WhatsApp del sitio (CartDrawer,
+     flotante): texto blanco sobre violeta no llegaba a 4.5:1. */
+  background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-deep));
   border-radius: var(--radius-md);
   padding: 16px 18px;
   color: #fff;
@@ -242,7 +247,7 @@
 }
 
 .waBtn:hover {
-  box-shadow: 0 14px 32px rgba(139, 92, 246, 0.36);
+  box-shadow: 0 14px 32px rgba(11, 122, 96, 0.4);
   transform: translateY(-1px);
 }
 
@@ -300,7 +305,7 @@
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 600;
-  color: #eee8f6;
+  color: var(--text);
   border: 1px solid rgba(216, 180, 254, 0.14);
   background: rgba(0, 0, 0, 0.28);
 }
@@ -359,8 +364,8 @@
 
 .notFoundTitle {
   font-size: 22px;
-  font-weight: 800;
-  color: #fff;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .notFoundText {
