@@ -116,13 +116,10 @@ export function CatalogGrid({ perfumes, isLoading, isError, onRetry }: Props) {
                 <ArrowLeft size={18} />
               </button>
             )}
-            <div>
-              <p className={styles.overline}>Resultados</p>
-              <h2 className={styles.heading}>
-                {perfumes.length} perfumes encontrados
-                {filterSummary && `: ${filterSummary}`}
-              </h2>
-            </div>
+            <h2 className={styles.heading}>
+              {perfumes.length} perfumes encontrados
+              {filterSummary && `: ${filterSummary}`}
+            </h2>
           </div>
           {hasActiveFilters && (
             <button type="button" className={styles.clearBtn} onClick={reset}>

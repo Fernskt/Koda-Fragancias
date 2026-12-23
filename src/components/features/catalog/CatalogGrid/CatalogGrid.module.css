@@ -12,15 +12,6 @@
   margin-bottom: 18px;
 }
 
-.overline {
-  margin: 0 0 4px;
-  color: var(--lila);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .heading {
   font-size: var(--fs-2xl);
   letter-spacing: -0.01em;
