@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { trackEvent } from '../../../lib/analytics';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -30,6 +31,7 @@ export function Footer() {
           rel="noreferrer"
           className={styles.link}
           aria-label="WhatsApp de Koda Fragancias"
+          onClick={() => trackEvent('whatsapp_click', { source: 'footer' })}
         >
           WhatsApp
         </a>

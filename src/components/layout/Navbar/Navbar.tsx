@@ -4,8 +4,8 @@ import { ShoppingBag, Menu, X, Search, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../../../hooks/useCart';
 import { usePerfumes } from '../../../hooks/usePerfumes';
-import { useDebounce } from '../../../hooks/useDebounce';
 import { useFilterStore, defaults as filterDefaults } from '../../../store/filterStore';
+import { trackEvent } from '../../../lib/analytics';
 import { Chip } from '../../ui/Chip';
 import styles from './Navbar.module.css';
 import Logo from '../../../assets/koda-logo.png';
@@ -159,12 +159,23 @@ export function Navbar() {
   const searchWrapRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [localSearch, setLocalSearch] = useState(store.search);
-  const debouncedSearch = useDebounce(localSearch, 300);
 
-  useEffect(() => {
-    store.setSearch(debouncedSearch);
-    if (debouncedSearch && location.pathname !== '/') navigate('/');
-  }, [debouncedSearch]); // eslint-disable-line react-hooks/exhaustive-deps
+  const submitSearch = () => {
+    const term = localSearch.trim();
+    store.setSearch(term);
+    if (term) {
+      if (location.pathname !== '/') navigate('/');
+      trackEvent('search', { search_term: term });
+    }
+  };
+
+  const handleSearchIconClick = () => {
+    if (!searchOpen) {
+      setSearchOpen(true);
+      return;
+    }
+    submitSearch();
+  };
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 10);
@@ -268,6 +279,12 @@ export function Navbar() {
               placeholder="Buscar perfume, marca, nota o estilo..."
               value={localSearch}
               onChange={(e) => setLocalSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  submitSearch();
+                }
+              }}
               tabIndex={searchOpen ? 0 : -1}
               aria-hidden={!searchOpen}
             />
@@ -276,7 +293,7 @@ export function Navbar() {
               className={styles.iconBtn}
               aria-label="Buscar"
               aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((v) => !v)}
+              onClick={handleSearchIconClick}
             >
               <Search size={19} />
             </button>

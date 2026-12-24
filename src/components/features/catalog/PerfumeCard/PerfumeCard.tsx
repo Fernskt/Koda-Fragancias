@@ -5,6 +5,7 @@ import { Chip } from '../../../ui/Chip';
 import { useCart } from '../../../../hooks/useCart';
 import { buildProductMessage, buildWhatsAppUrl } from '../../../../utils/whatsapp';
 import { formatPrice } from '../../../../utils/formatPrice';
+import { trackEvent } from '../../../../lib/analytics';
 import type { Perfume } from '../../../../types/perfume';
 import styles from './PerfumeCard.module.css';
 
@@ -123,6 +124,10 @@ export function PerfumeCard({ perfume, index, dense }: Props) {
             target="_blank"
             rel="noreferrer"
             aria-label={`Consultar ${perfume.name} por WhatsApp`}
+            onClick={(e) => {
+              e.stopPropagation();
+              trackEvent('whatsapp_click', { source: 'perfume_card', item_id: perfume.id });
+            }}
           >
             <WhatsAppIcon />
             {isOut && <span>Consultar disponibilidad</span>}
