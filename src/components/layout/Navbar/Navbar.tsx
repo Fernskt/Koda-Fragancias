@@ -6,6 +6,7 @@ import { useCart } from '../../../hooks/useCart';
 import { usePerfumes } from '../../../hooks/usePerfumes';
 import { useDebounce } from '../../../hooks/useDebounce';
 import { useFilterStore, defaults as filterDefaults } from '../../../store/filterStore';
+import { trackEvent } from '../../../lib/analytics';
 import { Chip } from '../../ui/Chip';
 import styles from './Navbar.module.css';
 import Logo from '../../../assets/koda-logo.png';
@@ -164,6 +165,7 @@ export function Navbar() {
   useEffect(() => {
     store.setSearch(debouncedSearch);
     if (debouncedSearch && location.pathname !== '/') navigate('/');
+    if (debouncedSearch) trackEvent('search', { search_term: debouncedSearch });
   }, [debouncedSearch]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

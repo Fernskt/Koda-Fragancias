@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -9,6 +9,7 @@ import { AdminRoute } from './components/features/admin/AdminRoute';
 import { Home } from './pages/Home';
 import { useStoreConfig } from './hooks/useStoreConfig';
 import { useScrollRestoration } from './hooks/useScrollRestoration';
+import { initAnalytics, trackEvent, trackPageview } from './lib/analytics';
 
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
 const Product = lazy(() =>
@@ -41,6 +42,7 @@ function FloatingWhatsApp() {
       aria-label="Escribir por WhatsApp a Koda Fragancias si no encontrás el perfume"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onClick={() => trackEvent('whatsapp_click', { source: 'floating_button' })}
       style={{
         position: 'fixed',
         right: 22,
@@ -89,6 +91,14 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
 function AppRoutes() {
   const location = useLocation();
   useScrollRestoration();
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackPageview(location.pathname + location.search);
+  }, [location]);
 
   return (
     <AnimatePresence mode="wait">

@@ -4,6 +4,7 @@ import { X, ShoppingBag, MessageCircle } from 'lucide-react';
 import { CartItem } from '../CartItem';
 import { useCart } from '../../../../hooks/useCart';
 import { buildCartMessage, buildWhatsAppUrl } from '../../../../utils/whatsapp';
+import { trackEvent } from '../../../../lib/analytics';
 import styles from './CartDrawer.module.css';
 
 export function CartDrawer() {
@@ -93,7 +94,10 @@ export function CartDrawer() {
                   href={waUrl}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={closeCart}
+                  onClick={() => {
+                    trackEvent('whatsapp_click', { source: 'cart_drawer' });
+                    closeCart();
+                  }}
                 >
                   <MessageCircle size={16} />
                   Enviar pedido por WhatsApp

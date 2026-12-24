@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { HiOutlineShieldCheck, HiOutlineTag, HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
 import { getBrandLogo } from '../../../../assets/logos';
+import { trackEvent } from '../../../../lib/analytics';
 import styles from './AboutSection.module.css';
 
 const values = [
@@ -85,6 +86,7 @@ export function AboutSection() {
           rel="noreferrer"
           className={styles.waBtn}
           aria-label="Contactar Koda Fragancias por WhatsApp"
+          onClick={() => trackEvent('whatsapp_click', { source: 'about_page' })}
         >
           <MessageCircle size={16} />
           Escribinos por WhatsApp

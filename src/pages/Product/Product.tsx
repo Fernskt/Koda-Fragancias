@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -20,6 +20,7 @@ import { useCart } from '../../hooks/useCart';
 import { useFilterStore } from '../../store/filterStore';
 import { buildProductMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 import { formatPrice } from '../../utils/formatPrice';
+import { trackEvent } from '../../lib/analytics';
 import type { Perfume } from '../../types/perfume';
 import styles from './Product.module.css';
 
@@ -46,6 +47,15 @@ export function Product() {
   const [shared, setShared] = useState(false);
 
   const perfume = data.find((p) => p.id === Number(id));
+
+  useEffect(() => {
+    if (!perfume) return;
+    trackEvent('view_item', {
+      item_id: perfume.id,
+      item_name: perfume.name,
+      item_brand: perfume.brand,
+    });
+  }, [perfume]);
 
   const goToFilter = (apply: () => void) => {
     apply();
@@ -226,6 +236,7 @@ export function Product() {
                 href={buildWhatsAppUrl(buildProductMessage(perfume))}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { source: 'product_page', item_id: perfume.id })}
               >
                 <MessageCircle size={17} />
                 {isOut ? 'Consultar reposición por WhatsApp' : 'Consultar por WhatsApp'}

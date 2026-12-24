@@ -1,6 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CartItem, Perfume } from '../types/perfume';
+import { trackEvent } from '../lib/analytics';
+
+function parsePrice(price: string): number {
+  const num = parseInt(price.replace(/\D/g, ''), 10);
+  return isNaN(num) ? 0 : num;
+}
 
 interface CartStore {
   items: CartItem[];
@@ -32,6 +38,12 @@ export const useCartStore = create<CartStore>()(
             };
           }
           return { items: [...state.items, { perfume, quantity: 1 }] };
+        });
+
+        trackEvent('add_to_cart', {
+          currency: 'ARS',
+          value: parsePrice(perfume.price),
+          items: [{ item_id: perfume.id, item_name: perfume.name, item_brand: perfume.brand }],
         });
       },
 
