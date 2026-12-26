@@ -5,3 +5,23 @@ export function computeStatus(quantity: number): PerfumeStatus {
   if (quantity === 1) return 'Última unidad';
   return 'Disponible';
 }
+
+export function describeAvailability(stockEscobar: number, stockTemperley: number): string {
+  const escobar = computeStatus(stockEscobar);
+  const temperley = computeStatus(stockTemperley);
+
+  if (escobar === 'Sin stock' && temperley === 'Sin stock') return 'Sin stock';
+  if (escobar === 'Sin stock') return `${temperley} en Temperley`;
+  if (temperley === 'Sin stock') return `${escobar} en Escobar`;
+  if (escobar === temperley) return `${escobar} en Escobar y Temperley`;
+  return `${escobar} en Escobar, ${temperley} en Temperley`;
+}
+
+export function describeAvailabilityVariant(stockEscobar: number, stockTemperley: number): 'ok' | 'warn' | 'out' {
+  const escobar = computeStatus(stockEscobar);
+  const temperley = computeStatus(stockTemperley);
+
+  if (escobar === 'Sin stock' && temperley === 'Sin stock') return 'out';
+  if (escobar === 'Disponible' || temperley === 'Disponible') return 'ok';
+  return 'warn';
+}
