@@ -14,6 +14,8 @@ export interface Perfume {
   perfume_img?: string;
   price: string;
   status: PerfumeStatus;
+  stockEscobar: number;
+  stockTemperley: number;
   image?: string;
   fragranticaUrl?: string;
   fragranticaName?: string;

@@ -1,5 +1,6 @@
 import type { Perfume } from '../types/perfume';
 import type { Database } from './database.types';
+import { computeStatus } from '../utils/stock';
 
 type PerfumeRow = Database['public']['Tables']['perfumes']['Row'];
 
@@ -15,7 +16,12 @@ export function adaptPerfumeFromDB(row: PerfumeRow): Perfume {
     notes: row.notes,
     perfume_img: row.perfume_img ?? undefined,
     price: row.price,
-    status: row.status,
+    // El estado combinado se calcula siempre a partir del stock por
+    // sucursal — la columna `status` de la DB queda como dato legado,
+    // sin leerla, para no depender de que se mantenga sincronizada.
+    status: computeStatus(row.stock_escobar + row.stock_temperley),
+    stockEscobar: row.stock_escobar,
+    stockTemperley: row.stock_temperley,
     image: row.image ?? undefined,
     fragranticaUrl: row.fragrantica_url ?? undefined,
     fragranticaName: row.fragrantica_name ?? undefined,
@@ -41,7 +47,9 @@ export function adaptPerfumeToDB(
     notes: perfume.notes,
     perfume_img: perfume.perfume_img ?? null,
     price: perfume.price,
-    status: perfume.status,
+    status: computeStatus(perfume.stockEscobar + perfume.stockTemperley),
+    stock_escobar: perfume.stockEscobar,
+    stock_temperley: perfume.stockTemperley,
     image: perfume.image ?? null,
     fragrantica_url: perfume.fragranticaUrl ?? null,
     fragrantica_name: perfume.fragranticaName ?? null,
