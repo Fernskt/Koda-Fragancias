@@ -17,6 +17,14 @@ export function describeAvailability(stockEscobar: number, stockTemperley: numbe
   return `${escobar} en Escobar, ${temperley} en Temperley`;
 }
 
+export function soleBranchWithStock(stockEscobar: number, stockTemperley: number): 'Escobar' | 'Temperley' | null {
+  const hasEscobar = stockEscobar > 0;
+  const hasTemperley = stockTemperley > 0;
+  if (hasEscobar && !hasTemperley) return 'Escobar';
+  if (hasTemperley && !hasEscobar) return 'Temperley';
+  return null;
+}
+
 export function describeAvailabilityVariant(stockEscobar: number, stockTemperley: number): 'ok' | 'warn' | 'out' {
   const escobar = computeStatus(stockEscobar);
   const temperley = computeStatus(stockTemperley);

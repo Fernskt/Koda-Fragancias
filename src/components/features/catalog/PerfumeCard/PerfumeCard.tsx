@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, MapPin } from 'lucide-react';
 import { Chip } from '../../../ui/Chip';
 import { StockEditor } from '../../../ui/StockEditor';
 import { useCart } from '../../../../hooks/useCart';
@@ -9,6 +9,7 @@ import { useUpdatePerfumeAdmin } from '../../../../hooks/usePerfumesAdmin';
 import { buildProductMessage, buildWhatsAppUrl } from '../../../../utils/whatsapp';
 import { formatPrice } from '../../../../utils/formatPrice';
 import { trackEvent } from '../../../../lib/analytics';
+import { soleBranchWithStock } from '../../../../utils/stock';
 import type { Perfume } from '../../../../types/perfume';
 import styles from './PerfumeCard.module.css';
 
@@ -46,6 +47,7 @@ export function PerfumeCard({ perfume, index, dense }: Props) {
   const [added, setAdded] = useState(false);
   const isOut = perfume.status === 'Sin stock';
   const families = perfume.family.filter((f) => f !== 'Más pedidos').slice(0, 3);
+  const branchTag = soleBranchWithStock(perfume.stockEscobar, perfume.stockTemperley);
 
   const handleAdd = () => {
     addItem(perfume);
@@ -100,6 +102,12 @@ export function PerfumeCard({ perfume, index, dense }: Props) {
           <p className={styles.brand}>
             {perfume.brand} · {perfume.gender}
           </p>
+          {branchTag && (
+            <p className={styles.branchTag}>
+              <MapPin size={12} aria-hidden="true" />
+              {branchTag}
+            </p>
+          )}
         </div>
 
         {isAuthenticated && (

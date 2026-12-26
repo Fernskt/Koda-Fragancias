@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useFilterStore } from '../store/filterStore';
 import { normalize } from '../utils/normalize';
+import { computeStatus } from '../utils/stock';
 import type { Perfume } from '../types/perfume';
 
 const STATUS_ORDER: Record<string, number> = {
@@ -10,21 +11,29 @@ const STATUS_ORDER: Record<string, number> = {
 };
 
 export function useFilters(perfumes: Perfume[]) {
-  const { search, brand, status, gender, family, use } = useFilterStore();
+  const { search, brand, status, gender, family, use, branch } = useFilterStore();
 
   const filtered = useMemo(() => {
     const q = normalize(search);
     const brandFilter = brand === 'Todas' ? '' : brand;
     const statusFilter = status === 'Todos' ? '' : status;
 
+    const effectiveStatus = (p: Perfume) =>
+      branch === 'Escobar'
+        ? computeStatus(p.stockEscobar)
+        : branch === 'Temperley'
+        ? computeStatus(p.stockTemperley)
+        : p.status;
+
     return perfumes
       .filter((p) => {
+        const pStatus = effectiveStatus(p);
         const blob = normalize(
-          [p.name, p.brand, p.type, p.gender, p.status, p.notes, ...p.family, ...p.use].join(' ')
+          [p.name, p.brand, p.type, p.gender, pStatus, p.notes, ...p.family, ...p.use].join(' ')
         );
         const matchSearch = !q || blob.includes(q);
         const matchBrand = !brandFilter || p.brand === brandFilter;
-        const matchStatus = !statusFilter || p.status === statusFilter;
+        const matchStatus = !statusFilter || pStatus === statusFilter;
         const matchGender =
           gender === 'Todos' ||
           (gender === 'Para empezar' ? !!p.starter : p.gender === gender || (gender === 'Mujer' && p.gender === 'Femenino'));
@@ -32,8 +41,8 @@ export function useFilters(perfumes: Perfume[]) {
         const matchUse = use === 'Todos' || p.use.includes(use);
         return matchSearch && matchBrand && matchStatus && matchGender && matchFamily && matchUse;
       })
-      .sort((a, b) => (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9));
-  }, [perfumes, search, brand, status, gender, family, use]);
+      .sort((a, b) => (STATUS_ORDER[effectiveStatus(a)] ?? 9) - (STATUS_ORDER[effectiveStatus(b)] ?? 9));
+  }, [perfumes, search, brand, status, gender, family, use, branch]);
 
   return filtered;
 }

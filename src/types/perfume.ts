@@ -39,4 +39,5 @@ export interface FilterState {
   gender: string;
   family: string;
   use: string;
+  branch: string;
 }
