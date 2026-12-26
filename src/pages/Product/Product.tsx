@@ -21,14 +21,8 @@ import { useFilterStore } from '../../store/filterStore';
 import { buildProductMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 import { formatPrice } from '../../utils/formatPrice';
 import { trackEvent } from '../../lib/analytics';
-import type { Perfume } from '../../types/perfume';
+import { describeAvailability, describeAvailabilityVariant } from '../../utils/stock';
 import styles from './Product.module.css';
-
-function statusVariant(status: Perfume['status']): 'ok' | 'warn' | 'out' {
-  if (status === 'Disponible') return 'ok';
-  if (status === 'Última unidad') return 'warn';
-  return 'out';
-}
 
 function splitNotes(notes: string): string[] {
   return notes
@@ -217,10 +211,10 @@ export function Product() {
             <div className={styles.priceRow}>
               {!isOut && <span className={styles.price}>{formatPrice(perfume.price)}</span>}
               <Badge
-                variant={statusVariant(perfume.status)}
+                variant={describeAvailabilityVariant(perfume.stockEscobar, perfume.stockTemperley)}
                 onClick={() => goToFilter(() => setStatus(perfume.status))}
               >
-                {perfume.status}
+                {describeAvailability(perfume.stockEscobar, perfume.stockTemperley)}
               </Badge>
             </div>
 

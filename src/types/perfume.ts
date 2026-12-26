@@ -14,6 +14,8 @@ export interface Perfume {
   perfume_img?: string;
   price: string;
   status: PerfumeStatus;
+  stockEscobar: number;
+  stockTemperley: number;
   image?: string;
   fragranticaUrl?: string;
   fragranticaName?: string;
@@ -37,4 +39,5 @@ export interface FilterState {
   gender: string;
   family: string;
   use: string;
+  branch: string;
 }

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { ConfirmDialog } from '../../../ui/ConfirmDialog';
-import type { Perfume, PerfumeGender, PerfumeStatus, PerfumeType } from '../../../../types/perfume';
+import { computeStatus } from '../../../../utils/stock';
+import type { Perfume, PerfumeGender, PerfumeType } from '../../../../types/perfume';
 import styles from './ProductForm.module.css';
 
 type FormData = {
@@ -11,7 +12,8 @@ type FormData = {
   gender: PerfumeGender;
   notes: string;
   price: string;
-  status: PerfumeStatus;
+  stockEscobar: number;
+  stockTemperley: number;
   family: string;
   use: string;
   image: string;
@@ -29,7 +31,8 @@ const EMPTY: FormData = {
   gender: 'Unisex',
   notes: '',
   price: '',
-  status: 'Disponible',
+  stockEscobar: 0,
+  stockTemperley: 0,
   family: '',
   use: '',
   image: '',
@@ -48,7 +51,8 @@ function toForm(p: Perfume): FormData {
     gender: p.gender,
     notes: p.notes,
     price: p.price,
-    status: p.status,
+    stockEscobar: p.stockEscobar,
+    stockTemperley: p.stockTemperley,
     family: p.family.join(', '),
     use: p.use.join(', '),
     image: p.image ?? '',
@@ -70,7 +74,9 @@ function fromForm(f: FormData, active: boolean = true): Omit<Perfume, 'id'> {
     gender: f.gender,
     notes: f.notes.trim(),
     price: f.price.trim(),
-    status: f.status,
+    status: computeStatus(f.stockEscobar + f.stockTemperley),
+    stockEscobar: f.stockEscobar,
+    stockTemperley: f.stockTemperley,
     family: split(f.family),
     use: split(f.use),
     image: f.image.trim() || undefined,
@@ -198,13 +204,34 @@ export function ProductForm({ perfume, onSave, onClose }: ProductFormProps) {
                 }} required
               />
             </div>
+          </div>
+
+          <div className={styles.row}>
             <div className={styles.field}>
-              <label className={styles.label} htmlFor="pf-status">Estado</label>
-              <select id="pf-status" className={styles.select} value={form.status} onChange={(e) => set('status', e.target.value as PerfumeStatus)}>
-                <option>Disponible</option>
-                <option>Última unidad</option>
-                <option>Sin stock</option>
-              </select>
+              <label className={styles.label} htmlFor="pf-stock-escobar">Stock en Escobar</label>
+              <input
+                id="pf-stock-escobar"
+                className={styles.input}
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                value={form.stockEscobar}
+                onChange={(e) => set('stockEscobar', Math.max(0, Math.trunc(Number(e.target.value)) || 0))}
+              />
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="pf-stock-temperley">Stock en Temperley</label>
+              <input
+                id="pf-stock-temperley"
+                className={styles.input}
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                value={form.stockTemperley}
+                onChange={(e) => set('stockTemperley', Math.max(0, Math.trunc(Number(e.target.value)) || 0))}
+              />
             </div>
           </div>
 

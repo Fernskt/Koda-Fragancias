@@ -208,11 +208,33 @@
   margin-top: 2px;
 }
 
+.branchTag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  color: var(--lila);
+  margin-top: 6px;
+}
+
 .price {
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   font-weight: 600;
   color: var(--gold);
+}
+
+/* Solo visible para el admin logueado: edición rápida de stock sin tener
+   que entrar a /admin. Borde propio para distinguirlo del resto de la
+   ficha, que es de cara al cliente. */
+.adminStock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(212, 163, 86, 0.35);
+  border-radius: var(--radius-sm);
+  background: rgba(212, 163, 86, 0.06);
 }
 
 .outOfStock .price {

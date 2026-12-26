@@ -11,6 +11,7 @@ import {
 } from '../../../hooks/usePerfumesAdmin';
 import { ProductForm } from '../../../components/features/admin/ProductForm';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
+import { StockEditor } from '../../../components/ui/StockEditor';
 import { normalize } from '../../../utils/normalize';
 import type { Perfume } from '../../../types/perfume';
 import styles from './Dashboard.module.css';
@@ -286,6 +287,8 @@ export function Dashboard() {
                       ))}
                     </select>
                   </th>
+                  <th>Stock Escobar</th>
+                  <th>Stock Temperley</th>
                   <th>Precio</th>
                   <th>
                     <select className={styles.thSelect} value={visibleFilter} onChange={(e) => updateVisibleFilter(e.target.value)} aria-label="Filtrar por visibilidad">
@@ -317,6 +320,22 @@ export function Dashboard() {
                       <td style={{ color: 'var(--muted)', fontSize: 13 }}>{p.type}</td>
                       <td style={{ color: 'var(--muted)', fontSize: 13 }}>{p.gender}</td>
                       <td><StatusBadge status={p.status} /></td>
+                      <td>
+                        <StockEditor
+                          label="Stock en Escobar"
+                          showLabel={false}
+                          value={p.stockEscobar}
+                          onSave={(n) => updateMutation.mutate({ id: p.id, data: { stockEscobar: n } })}
+                        />
+                      </td>
+                      <td>
+                        <StockEditor
+                          label="Stock en Temperley"
+                          showLabel={false}
+                          value={p.stockTemperley}
+                          onSave={(n) => updateMutation.mutate({ id: p.id, data: { stockTemperley: n } })}
+                        />
+                      </td>
                       <td style={{ fontWeight: 600 }}>{p.price}</td>
                       <td>
                         <button

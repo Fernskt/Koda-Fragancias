@@ -14,6 +14,7 @@ const unique = (arr: string[]) => [...new Set(arr)].sort((a, b) => a.localeCompa
 
 const STATUS_OPTIONS = ['Todos', 'Disponible', 'Última unidad', 'Sin stock'];
 const GENDER_OPTIONS = ['Todos', 'Hombre', 'Mujer', 'Unisex', 'Para empezar'];
+const BRANCH_OPTIONS = ['Todas', 'Escobar', 'Temperley'];
 
 interface FilterDef {
   key: string;
@@ -220,6 +221,7 @@ export function Navbar() {
 
   const filters: FilterDef[] = [
     { key: 'brand', label: 'Marca', value: store.brand, defaultValue: filterDefaults.brand, options: brandOptions, setter: store.setBrand },
+    { key: 'branch', label: 'Sucursal', value: store.branch, defaultValue: filterDefaults.branch, options: BRANCH_OPTIONS, setter: store.setBranch },
     { key: 'status', label: 'Estado', value: store.status, defaultValue: filterDefaults.status, options: STATUS_OPTIONS, setter: store.setStatus },
     { key: 'gender', label: 'Mostrar', value: store.gender, defaultValue: filterDefaults.gender, options: GENDER_OPTIONS, setter: store.setGender },
     { key: 'family', label: 'Familia', value: store.family, defaultValue: filterDefaults.family, options: familyOptions, setter: store.setFamily },
