@@ -33,7 +33,9 @@ export function useFilters(perfumes: Perfume[]) {
         );
         const matchSearch = !q || blob.includes(q);
         const matchBrand = !brandFilter || p.brand === brandFilter;
-        const matchStatus = !statusFilter || pStatus === statusFilter;
+        const matchStatus = statusFilter
+          ? pStatus === statusFilter
+          : branch === 'Todas' || pStatus !== 'Sin stock';
         const matchGender =
           gender === 'Todos' ||
           (gender === 'Para empezar' ? !!p.starter : p.gender === gender || (gender === 'Mujer' && p.gender === 'Femenino'));
