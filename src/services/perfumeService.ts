@@ -47,6 +47,8 @@ export const perfumeService = {
     if (perfume.notes)       updateData.notes        = perfume.notes;
     if (perfume.price)       updateData.price        = perfume.price;
     if (perfume.status)      updateData.status       = perfume.status;
+    if (perfume.stockEscobar !== undefined)   updateData.stock_escobar   = perfume.stockEscobar;
+    if (perfume.stockTemperley !== undefined) updateData.stock_temperley = perfume.stockTemperley;
     if (perfume.image !== undefined)         updateData.image          = perfume.image ?? null;
     if (perfume.fragranticaUrl !== undefined) updateData.fragrantica_url = perfume.fragranticaUrl ?? null;
     if (perfume.starter !== undefined)       updateData.starter        = perfume.starter;

@@ -16,6 +16,8 @@ export interface Database {
           perfume_img: string | null;
           price: string;
           status: 'Disponible' | 'Última unidad' | 'Sin stock';
+          stock_escobar: number;
+          stock_temperley: number;
           image: string | null;
           fragrantica_url: string | null;
           fragrantica_name: string | null;

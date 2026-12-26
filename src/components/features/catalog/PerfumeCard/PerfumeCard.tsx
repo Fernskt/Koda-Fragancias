@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, MapPin } from 'lucide-react';
 import { Chip } from '../../../ui/Chip';
+import { StockEditor } from '../../../ui/StockEditor';
 import { useCart } from '../../../../hooks/useCart';
+import { useAuth } from '../../../../hooks/useAuth';
+import { useUpdatePerfumeAdmin } from '../../../../hooks/usePerfumesAdmin';
 import { buildProductMessage, buildWhatsAppUrl } from '../../../../utils/whatsapp';
 import { formatPrice } from '../../../../utils/formatPrice';
 import { trackEvent } from '../../../../lib/analytics';
+import { soleBranchWithStock } from '../../../../utils/stock';
 import type { Perfume } from '../../../../types/perfume';
 import styles from './PerfumeCard.module.css';
 
@@ -38,9 +42,12 @@ function StatusPill({ status }: { status: Perfume['status'] }) {
 export function PerfumeCard({ perfume, index, dense }: Props) {
   const { addItem } = useCart();
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+  const updateMutation = useUpdatePerfumeAdmin();
   const [added, setAdded] = useState(false);
   const isOut = perfume.status === 'Sin stock';
   const families = perfume.family.filter((f) => f !== 'Más pedidos').slice(0, 3);
+  const branchTag = soleBranchWithStock(perfume.stockEscobar, perfume.stockTemperley);
 
   const handleAdd = () => {
     addItem(perfume);
@@ -95,7 +102,28 @@ export function PerfumeCard({ perfume, index, dense }: Props) {
           <p className={styles.brand}>
             {perfume.brand} · {perfume.gender}
           </p>
+          {branchTag && (
+            <p className={styles.branchTag}>
+              <MapPin size={12} aria-hidden="true" />
+              {branchTag}
+            </p>
+          )}
         </div>
+
+        {isAuthenticated && (
+          <div className={styles.adminStock} onClick={(e) => e.stopPropagation()}>
+            <StockEditor
+              label="Escobar"
+              value={perfume.stockEscobar}
+              onSave={(n) => updateMutation.mutate({ id: perfume.id, data: { stockEscobar: n } })}
+            />
+            <StockEditor
+              label="Temperley"
+              value={perfume.stockTemperley}
+              onSave={(n) => updateMutation.mutate({ id: perfume.id, data: { stockTemperley: n } })}
+            />
+          </div>
+        )}
 
         {!isOut && <p className={styles.price}>{formatPrice(perfume.price)}</p>}
 
